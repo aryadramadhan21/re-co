@@ -1,9 +1,0 @@
-<?php
-require __DIR__.'/../config/database.php'; require __DIR__.'/../includes/functions.php';
-$error='';
-if($_SERVER['REQUEST_METHOD']==='POST'){
-$name=trim($_POST['name']??'');$email=trim($_POST['email']??'');$phone=trim($_POST['phone']??'');$password=$_POST['password']??'';
-if(!$name||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($password)<6){$error='Lengkapi data dengan benar. Password minimal 6 karakter.';}
-else{try{$s=$pdo->prepare("INSERT INTO users(name,email,phone,password,role) VALUES(?,?,?,?, 'customer')");$s->execute([$name,$email,$phone,password_hash($password,PASSWORD_DEFAULT)]);header('Location: login.php?registered=1');exit;}catch(PDOException $e){$error='Email sudah terdaftar.';}}
-}
-?><!doctype html><html lang="id"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/css/style.css"><title>Daftar RE &co</title></head><body><?php include __DIR__.'/../includes/nav.php'; ?><div class="form-card"><h1>Buat akun</h1><p class="muted">Daftar untuk mulai berbelanja di RE &co.</p><?php if($error):?><p style="color:#b00"><?=e($error)?></p><?php endif;?><form method="post"><div class="field"><label>Nama lengkap</label><input name="name" required></div><div class="field"><label>Email</label><input type="email" name="email" required></div><div class="field"><label>No. telepon</label><input name="phone"></div><div class="field"><label>Password</label><input type="password" name="password" minlength="6" required></div><button class="btn" style="width:100%">Daftar</button></form><p class="muted">Sudah punya akun? <a href="login.php">Masuk</a></p></div></body></html>
