@@ -1,4 +1,4 @@
-RE &co - Starter Project PHP Native + MySQL
+RE &co - Website toko pakaian online RE &co PHP Native + MySQL
 
 Kelompok 2 
 Femas Nuraditya (202343500431)
