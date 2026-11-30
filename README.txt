@@ -1,5 +1,10 @@
 RE &co - Starter Project PHP Native + MySQL
 
+Kelompok 2 
+Femas Nuraditya (202343500431)
+Arya Dwi Ramadhan (202343500410)
+Elsa Nurfadilah (202343500461)
+
 PERSIAPAN
 1. Install XAMPP dan VS Code.
 2. Extract folder re-co ke C:\xampp\htdocs\ sehingga alamat folder menjadi C:\xampp\htdocs\re-co.
